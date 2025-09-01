@@ -1,0 +1,23 @@
+# Ignore large and temporary model/training files
+models/saved/RandomForest_model.pkl
+models/saved/RidgeRegression_model.pkl
+models/training_scripts/random_forest_train_model.py
+models/training_scripts/ridge_regression_train_model.py
+models/feature_importance/feature_importance_RR_shap.py
+
+# Ignore generated reports and figures
+reports/figures/
+reports/shap_RR/
+reports/model_comparison_results.csv
+reports/model_metrics_history.csv
+
+# Ignore environment and model files
+.env
+*.pkl
+*.json
+*.sqlite
+/models/saved/
+/data/
+# Ignore Python build artifacts
+__pycache__/
+*.pyc

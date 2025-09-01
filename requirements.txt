@@ -1,0 +1,23 @@
+# Core Data Analysis & Utilities
+pandas
+numpy
+scikit-learn
+matplotlib
+requests
+requests-cache
+retry-requests
+
+# Machine Learning & MLOps
+hopsworks[python]==4.2.*         # Essential for Hopsworks Feature Store & Model Registry
+python-dotenv     # Essential for reading .env files locally (ignored by GitHub)
+xgboost           # CRITICAL: The algorithm used for your model
+joblib            # For reliable saving and loading of the trained model
+shap              # For Model Interpretability (if used in training script)
+
+# Web Dashboard (Frontend)
+streamlit         # For the main dashboard UI
+flask             # For the lightweight prediction API
+plotly            # For the interactive charts in Streamlit
+
+# Data Sourcing
+openmeteo-requests
