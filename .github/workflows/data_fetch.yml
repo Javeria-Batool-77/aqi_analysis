@@ -1,0 +1,57 @@
+name: Daily Data Pipeline (Fetch, Clean, Engineer, Upload)
+
+on:
+  schedule:
+    # Runs once a day at 0:30 UTC. 
+    # Lahore (PKT) is UTC+5, so this is 5:30 AM PKT.
+    - cron: "30 0 * * *"  
+  workflow_dispatch:  # Allows manual trigger
+
+jobs:
+  run-pipeline: # Renamed job for clarity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          # Add any other required packages like hopsworks, openmeteo_requests, etc.
+
+      # --- DATA FETCHING ---
+      - name: 1. Run Data Fetch Script
+        run: |
+          python pipelines/fetch_data.py
+
+      # --- DATA CLEANING ---
+      - name: 2. Run Data Cleaning Script
+        run: |
+          python pipelines/clean_data.py
+          
+      # --- FEATURE ENGINEERING ---
+      - name: 3. Run Feature Engineering Script
+        run: |
+          python pipelines/feature_engineering.py
+
+      # --- UPLOAD FEATURES TO HOPSWORKS ---
+      - name: 4. Upload Features to Hopsworks
+        env:
+          # Your Hopsworks API Key is needed for this final step
+          HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+        run: |
+          python features/upload_features.py
+
+      # --- Upload Logs ---
+      - name: Upload logs
+        if: always() # Upload logs even if the previous steps fail
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-pipeline-logs
+          path: logs/
