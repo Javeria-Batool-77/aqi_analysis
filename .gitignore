@@ -21,3 +21,7 @@ reports/model_metrics_history.csv
 # Ignore Python build artifacts
 __pycache__/
 *.pyc
+
+# Personal notes (kept locally, not published)
+Report and Presentation/DevOps Interview Prep.docx
+Report and Presentation/Pearls AQI Notes.docx
